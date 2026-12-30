@@ -2,8 +2,9 @@
 # Settings live in .env next to this file: cp .env.example .env
 services:
   kermid:
+    # The published image. "docker compose up --build" builds from source instead.
+    image: ghcr.io/kacpergolasz/kermid:latest
     build: ../..
-    image: kermid:latest
     restart: unless-stopped
     devices:
       - ${KERMID_USB:?set KERMID_USB in .env}:/dev/airios0
