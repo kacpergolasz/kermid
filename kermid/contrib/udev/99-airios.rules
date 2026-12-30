@@ -1,0 +1,3 @@
+# Airios RF bridge USB serial port (BRDG-02EM23 enumerates as "Honeywell Modbus").
+# Creates /dev/airios0, /dev/airios1, ... and allows group dialout.
+SUBSYSTEM=="tty", ATTRS{idVendor}=="10ac", ATTRS{idProduct}=="010a", SYMLINK+="airios%n", GROUP="dialout", MODE="0660"

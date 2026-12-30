@@ -1,0 +1,15 @@
+# Airios common register block, present on every node (bridge and RF devices).
+# Applied to each discovered node; rows take the node's circuit. A product file
+# may override a row by defining the same name.
+#@ status=confirmed source=pyairios(Apache-2.0)+live-BRDG-02EM23
+# circuit,name,address,type,access,poll,values,factor,min,max,uom,hass,comment
+,rf_address,40000,rfaddr,r,0,,,,,,,RF address / serial number
+,product_id,40002,productid,r,0,,,,,,,Airios product id
+,sw_version,40004,u16,r,0,,,,,,diag,Software version
+,oem_number,40005,u16,r,0,,,,,,diag,OEM number
+,rf_capabilities,40006,u16,r,0,,,,,,diag,RF capabilities
+,product_name,40011,str10,r,0,,,,,,diag,Product name
+,rf_last_seen,40100,seconds,r,30,,,,,,diag,Seconds since the bridge last heard this node
+,rf_comm_status,40101,u16,r,60,0=ok;1=error,,,,,diag,error = nothing received for 30 minutes
+,battery_status,40102,u16,r,600,0=ok;1=low;0xFFFF=-,,,,,diag,
+,fault_status,40103,u16,r,60,0=ok;1=fault;0xFFFF=-,,,,,diag,

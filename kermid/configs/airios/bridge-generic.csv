@@ -1,0 +1,3 @@
+# Generic Airios bridge: only the common block (from _common.csv). Used for
+# bridges without their own file. Run `kermid scan` and contribute a file!
+#@ circuit=bridge status=generic

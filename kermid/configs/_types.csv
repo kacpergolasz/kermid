@@ -1,0 +1,16 @@
+# Named field types, usable in the "type" column of any register file.
+# name,type,values,factor,uom,hass,comment
+temp,f32le,,,°C,,Airios float temperature (NaN = unavailable)
+tempset,bf16,,,°C,,Airios temperature setpoint (upper half of a float32 in one register)
+flow,f32le,,,m³/h,,Airios float flow
+pct,u16,,,%,,
+onoff,u16,0=off;1=on,,,binary,
+yesno,u16,0=no;1=yes,,,binary,
+days,u16,,,d,,
+seconds,u16,,,s,,
+minutes,u16,,,min,,
+rh,u16,0xEF=-;0xF0=-;0xF1=-;0xF2=-;0xF3=-;0xF4=-;0xF5=-;0xFF=-,,%,,Relative humidity with Airios error markers (0xEF..0xFF = unavailable)
+co2,u16,0x7FFF=-,,ppm,,CO2 with Airios unavailable marker
+rfaddr,u32le,,,,diag,Airios RF address (node serial)
+productid,u32le,,,,diag,Airios product id (type + sub id + manufacturer)
+unixtime,u32le,,,s,diag,

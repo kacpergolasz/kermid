@@ -1,0 +1,5 @@
+# Siber 4 button remote, Airios node VMN-05LM02.
+# Ported from pyairios (https://github.com/scabrero/pyairios, Apache-2.0). Not tested by kermid.
+#@ circuit=remote status=untested source=pyairios-1.1.0
+# circuit,name,address,type,access,poll,values,factor,min,max,uom,hass,comment
+,requested_speed,41000,u16,r,10,0=off;1=away;2=low;3=mid;4=high;5=auto;7=boost,,,,,,Last speed requested by the remote

@@ -1,0 +1,17 @@
+# runtime logs and captures (may contain device identifiers)
+*.log
+*.out
+log.csv
+__pycache__/
+.venv/
+# kermid build output
+kermid/bin/
+kermid/dist/
+# private, kept locally only
+HANDOFF.md
+GRAFANA_HANDOFF.md
+/docs/
+# research notes and captures, kept privately
+/research/
+# local settings
+.env

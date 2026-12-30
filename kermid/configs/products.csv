@@ -1,0 +1,10 @@
+# Maps the product id (register 40002, u32le) and/or product name (40011) of
+# a node to a register file. ID matches win; name may be a glob.
+# product_id,name,file,circuit,comment
+0x0001C848,,airios/brdg-02em23.csv,bridge,Airios BRDG-02EM23 RF gateway (USB + WiFi), e.g. Vasco/Kermi
+0x0001C849,,airios/brdg-02r13.csv,bridge,Airios BRDG-02R13 RS485 RF gateway
+0x0001C83A,,vasco/vmd-17rps01.csv,vmd,Kermi D275 ventilation unit (Vasco, VMD-17RPS01)
+0x0001C892,,siber/vmd-02rps78.csv,vmd,Siber DF Evo / DF Optima 2 (VMD-02RPS78)
+0x0001C883,,climarad/vmd-07rps13.csv,vmd,ClimaRad Ventura V1 (VMD-07RPS13)
+0x0001C83E,,siber/vmn-05lm02.csv,remote,Siber 4 button remote (VMN-05LM02)
+,BRDG-*,airios/bridge-generic.csv,bridge,Any other Airios bridge: common block only + identification

@@ -1,0 +1,52 @@
+# Siber DF Evo / DF Optima 2 ventilation unit, Airios node VMD-02RPS78.
+# Ported from pyairios (https://github.com/scabrero/pyairios, Apache-2.0). Not tested by kermid.
+# Write ranges are guesses: adjust before enabling writes.
+#@ circuit=vmd status=untested source=pyairios-1.1.0
+# circuit,name,address,type,access,poll,values,factor,min,max,uom,hass,comment
+,ventilation_speed,41000,u16,r,10,0=off;1=low;2=mid;3=high;11=override_low;12=override_mid;13=override_high;21=away;23=boost;24=auto,,,,,,Current ventilation speed
+,fan_exhaust,41001,pct,r,10,,,,,,,
+,fan_supply,41002,pct,r,10,,,,,,,
+,error_code,41003,u16,r,60,0=no_error;1=non_specific_fault;2=emergency_stop;3=fan_1_error;4=x22_sensor_error;5=x23_sensor_error;6=x21_sensor_error;7=x20_sensor_error;8=fan_2_error;254=binding_mode_active;255=identification_active,,,,,,
+,override_remaining,41004,minutes,r,30,,,,,,,Ventilation speed override remaining time
+,temp_exhaust,41005,temp,r,30,,,,,,,Indoor air (exhaust flow before the heat exchanger)
+,temp_inlet,41007,temp,r,30,,,,,,,Outdoor air (supply flow before the heat exchanger)
+,temp_outlet,41009,temp,r,30,,,,,,,Exhaust flow after the heat exchanger
+,temp_supply,41011,temp,r,30,,,,,,,Supply flow after the heat exchanger
+,preheater,41013,pct,r,30,0xEF=-,,,,,,Pre-heater level
+,filter_dirty,41014,yesno,r,300,,,,,,,
+,defrost,41015,yesno,r,60,,,,,,,
+,bypass_position,41016,pct,r,30,,,,,,,Bypass position (>120 = error)
+,humidity_indoor,41017,rh,r,60,,,,,,,
+,humidity_outdoor,41018,rh,r,60,,,,,,,
+,flow_inlet,41019,flow,r,30,,,,,,,
+,flow_outlet,41021,flow,r,30,,,,,,,
+,air_quality,41023,u16,r,60,,,,,,,
+,air_quality_basis,41024,u16,r,600,,,,,,diag,
+,co2,41025,co2,r,60,,,,,,,
+,postheater,41026,pct,r,30,0xEF=-,,,,,,
+,capabilities,41027,u16,r,0,,,,,,diag,Capability bit field
+,filter_remaining_days,41040,days,r,3600,,,,,,,
+,filter_duration,41041,days,r,3600,,,,,,diag,
+,filter_remaining_percent,41042,pct,r,3600,,,,,,,
+,fan_rpm_exhaust,41043,u16,r,30,,,,,rpm,diag,
+,fan_rpm_supply,41044,u16,r,30,,,,,rpm,diag,
+,bypass_mode,41050,u16,r,60,0=closed;100=open;255=auto;239=-,,,,,,
+,bypass_status,41051,u16,r,60,,,,,,,
+,requested_speed,41500,u16,rw,30,0=off;1=away;2=low;3=mid;4=high;5=auto;7=boost,,,,,,Requested ventilation speed
+,override_time_low,41501,minutes,w,,,,0,1440,,,Override duration low (write-only)
+,override_time_mid,41502,minutes,w,,,,0,1440,,,Override duration mid (write-only)
+,override_time_high,41503,minutes,w,,,,0,1440,,,Override duration high (write-only)
+,requested_bypass_mode,41550,u16,rw,60,0=closed;100=open;255=auto,,,,,,
+,filter_reset,42000,u16,w,,0=reset,,,,,,Reset filter timer
+,away_supply,42001,pct,rw,600,,,0,100,,,
+,away_exhaust,42002,pct,rw,600,,,0,100,,,
+,low_supply,42003,pct,rw,600,,,0,100,,,
+,low_exhaust,42004,pct,rw,600,,,0,100,,,
+,mid_supply,42005,pct,rw,600,,,0,100,,,
+,mid_exhaust,42006,pct,rw,600,,,0,100,,,
+,high_supply,42007,pct,rw,600,,,0,100,,,
+,high_exhaust,42008,pct,rw,600,,,0,100,,,
+,frost_preheater_setpoint,42009,f32le,rw,600,,,-20,10,°C,,Frost protection pre-heater setpoint
+,preheater_setpoint,42011,f32le,rw,600,,,-20,20,°C,,
+,free_vent_heating_setpoint,42013,f32le,rw,600,,,0,30,°C,,Free ventilation heating setpoint
+,free_vent_cooling_offset,42015,f32le,rw,600,,,0,10,°C,,Free ventilation cooling offset

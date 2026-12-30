@@ -1,0 +1,22 @@
+# Airios BRDG-02R13 RS485 RF gateway.
+# Ported from pyairios (https://github.com/scabrero/pyairios, Apache-2.0). Not tested by kermid.
+#@ circuit=bridge status=untested source=pyairios-1.1.0
+# circuit,name,address,type,access,poll,values,factor,min,max,uom,hass,comment
+,customer_product_id,40023,u16,r,0,,,,,,diag,
+,utc_time,41015,unixtime,r,600,,,,,,diag,
+,local_time,41017,unixtime,r,-,,,,,,diag,
+,uptime,41019,u32le,r,300,,,,,s,diag,
+,daylight_saving_type,41021,u16,r,0,,,,,,diag,
+,timezone_offset,41022,s16,r,0,,,,,,diag,
+,oem_code,41101,u16,r,0,,,,,,diag,
+,modbus_events,41103,u16,r,600,,,,,,diag,
+,serial_parity,41998,u16,r,0,,,,,,diag,
+,serial_stop_bits,41999,u16,r,0,,,,,,diag,
+,serial_baudrate,42000,u16,r,0,,,,,,diag,
+,modbus_device_id,42001,u16,r,0,,,,,,diag,
+,messages_sent_current_hour,42100,u16,r,300,,,,,,diag,
+,messages_sent_last_hour,42101,u16,r,600,,,,,,diag,
+,rf_load_current_hour,42102,f32le,r,300,,,,,%,diag,
+,rf_load_last_hour,42104,f32le,r,600,,,,,%,diag,
+,binding_status,43900,u16,r,600,0=none;1=outgoing_started;2=outgoing_done;3=incoming_active;4=incoming_done;5=learning_done,,,,,diag,
+,node_count,43901,u16,r,600,,,,,,diag,

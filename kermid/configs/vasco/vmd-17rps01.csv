@@ -1,0 +1,49 @@
+# Kermi (Vasco) D275 ventilation unit, Airios node VMD-17RPS01 (product id 0x0001C83A).
+# Mapped on 2026-12-01 against the vendor app (see REGISTERS.md).
+# Registers 41000 and 41002 always answer exception 5 on this model and are omitted.
+# 41500 answers exception 5 until something (the app or a Modbus write) sets a requested mode.
+#@ circuit=vmd status=confirmed source=live-2026-12-01
+# circuit,name,address,type,access,poll,values,factor,min,max,uom,hass,comment
+# --- live values ---
+,temp_outdoor,41013,temp,r,30,,,,,,,Outdoor air before the heat exchanger (app: out-to-home)
+,temp_exhaust,41015,temp,r,30,,,,,,,Exhaust air leaving the house (app: out-from-home)
+,temp_extract,41011,temp,r,30,,,,,,,Air extracted from the house = indoor (app: home-to-out)
+,temp_supply,41017,temp,r,30,,,,,,,Supply air into the house (app: home-from-out)
+,fan_exhaust,41005,pct,r,10,,,,,,,Exhaust fan level
+,fan_supply,41006,pct,r,10,,,,,,,Supply fan level
+,chimney_mode,41023,onoff,r,10,,,,,,,Chimney (fireplace) mode active; started with chimney_minutes (41504)
+,ventilation_mode,41003,u16,r,10,1=low;2=medium;3=high;4=holiday;5=party;11=timer_low;12=timer_medium;13=timer_high;24=auto,,,,,,Current ventilation mode (confirmed 2026-12-01 against the app; 12 inferred)
+,timer_remaining,41004,minutes,r,30,,,,,,,Minutes left on a running timer (0 = no timer)
+,timer_low,41501,minutes,w,,,,1,240,,,Start a Low timer for N minutes (write-only; confirmed: 41003=11, app shows Low). Max guessed
+,timer_medium,41502,minutes,w,,,,1,240,,,Start a Medium timer for N minutes (write-only; by analogy, untested)
+,timer_high,41503,minutes,w,,,,1,240,,,Start a High timer for N minutes (write-only; by analogy, untested). The app's Timer = High 30 min
+,chimney_minutes,41504,minutes,w,,,,0,85,,step=5,Chimney (fireplace) mode for N minutes; 0 stops it early (write-only; the app offers 0-85 in steps of 5). Both confirmed 2026-12-01
+,requested_mode,41500,u16,rw,30,2=low;3=medium;4=high;5=auto;6=holiday;7=party,,,,,,Requested ventilation mode (same register the app writes; writes confirmed in the app). 1 was accepted but changed nothing
+,rf_signal,40109,s16,r,60,,,,,dBm,diag;device_class=signal_strength,OPEN QUESTION: probably RF signal strength (unconfirmed)
+# --- OPEN QUESTIONS: unknown registers, see REGISTERS.md. Read only. ---
+,temp_41007,41007,temp,r,60,,,,,,diag,OPEN QUESTION: Unknown temperature sensor
+,temp_41009,41009,temp,r,60,,,,,,diag,OPEN QUESTION: Unknown; once read 93.05 when chimney mode ended
+,r41001,41001,u16,r,30,,,,,,diag,OPEN QUESTION: Unknown (bypass/heater candidate)
+,r41019,41019,u16,r,30,,,,,,diag,OPEN QUESTION: Unknown (bypass/heater candidate)
+,r41020,41020,u16,r,30,,,,,,diag,OPEN QUESTION: Unknown (bypass/heater candidate)
+,r41021,41021,u16,r,30,,,,,,diag,OPEN QUESTION: Unknown (bypass/heater candidate)
+,r41022,41022,u16,r,30,,,,,,diag,OPEN QUESTION: Unknown (bypass/heater candidate)
+,r42008,42008,u16,r,600,,,,,,diag,OPEN QUESTION: Unknown setting (0)
+,r42010,42010,u16,r,600,,,,,,diag,OPEN QUESTION: Unknown setting (0)
+,r42012,42012,u16,r,600,,,,,,diag,OPEN QUESTION: Unknown setting (0)
+,r42015,42015,u16,r,600,,,,,,diag,OPEN QUESTION: Unknown setting (275 - nominal flow?)
+# --- settings (app: ventilation settings). Writes confirmed for 42004. Percent ranges are not known from the app: 0..100. ---
+,high_supply,42000,u16,rw,300,,,50,275,m³/h,,High mode supply flow (range guessed)
+,high_exhaust,42007,u16,rw,300,,,50,275,m³/h,,High mode exhaust flow (range guessed)
+,party_supply,42018,pct,rw,300,,,0,100,,,Party mode supply
+,party_exhaust,42019,pct,rw,300,,,0,100,,,Party mode exhaust
+,medium_supply,42005,pct,rw,300,,,0,100,,,Medium mode supply
+,medium_exhaust,42006,pct,rw,300,,,0,100,,,Medium mode exhaust
+,low_supply,42003,pct,rw,300,,,0,100,,,Low mode supply
+,low_exhaust,42004,pct,rw,300,,,0,100,,,Low mode exhaust
+,holiday_supply,42016,pct,rw,300,,,0,100,,,Holiday mode supply
+,holiday_exhaust,42017,pct,rw,300,,,0,100,,,Holiday mode exhaust
+,bypass_temp,42009,tempset,rw,300,,,18,30,,,Bypass (summer night ventilation): indoor temperature
+,preheater_on_temp,42011,tempset,rw,300,,,-5,-3,,,Frost protection: outside temperature that switches on the electric pre-heater
+,min_supply_temp,42013,tempset,rw,300,,,7,12,,,Frost protection: minimum supply temperature
+,filter_days,42014,days,rw,600,,,30,730,,,Filter notification after N days (range guessed)

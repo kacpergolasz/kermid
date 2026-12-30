@@ -1,0 +1,43 @@
+# kermid, plus an optional MQTT broker and Home Assistant.
+# Settings live in .env next to this file: cp .env.example .env
+services:
+  kermid:
+    build: ../..
+    image: kermid:latest
+    restart: unless-stopped
+    devices:
+      - ${KERMID_USB:?set KERMID_USB in .env}:/dev/airios0
+    environment:
+      KERMID_DEVICE: /dev/airios0
+      KERMID_MQTTHOST: ${MQTT_HOST:-mosquitto}
+      KERMID_MQTTPORT: ${MQTT_PORT:-1883}
+      KERMID_MQTTUSER: ${MQTT_USER:-}
+      KERMID_MQTTPASS: ${MQTT_PASSWORD:-}
+      KERMID_ALLOW_WRITE: ${ALLOW_WRITE:-false}
+    # The command port has no password, so it is not published.
+    # Use it with: docker compose exec kermid /kermid info
+
+  mosquitto:
+    profiles: [mqtt]
+    image: eclipse-mosquitto:2
+    restart: unless-stopped
+    volumes:
+      - ./mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - mosquitto:/mosquitto/data
+    ports:
+      # Only this computer can connect. The broker has no password.
+      - "127.0.0.1:1883:1883"
+
+  homeassistant:
+    profiles: [ha]
+    image: ghcr.io/home-assistant/home-assistant:stable
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      TZ: ${TZ:-Etc/UTC}
+    volumes:
+      - homeassistant:/config
+
+volumes:
+  mosquitto:
+  homeassistant:

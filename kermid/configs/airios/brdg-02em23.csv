@@ -1,0 +1,21 @@
+# Airios BRDG-02EM23 RF gateway (USB CDC-ACM "Honeywell Modbus" 10ac:010a + WiFi Modbus TCP :502).
+# Seen as the Kermi (Vasco) D275 gateway. Layout matches pyairios' BRDG-02R13 where marked.
+#@ circuit=bridge status=confirmed source=live-2026-12-01,pyairios(Apache-2.0)
+# Serial settings (41998-42001 on BRDG-02R13) do not exist on this model.
+# circuit,name,address,type,access,poll,values,factor,min,max,uom,hass,comment
+,customer_product_id,40023,u16,r,0,,,,,,diag,Customer product id
+,utc_time,41015,unixtime,r,600,,,,,,diag,Bridge clock (UTC, unix time)
+,local_time,41017,unixtime,r,-,,,,,,diag,Bridge local time
+,uptime,41019,u32le,r,300,,,,,s,diag,Bridge uptime
+,oem_code,41101,u16,r,0,,,,,,diag,OEM code
+,modbus_events,41103,u16,r,600,,,,,,diag,
+,messages_sent_current_hour,42100,u16,r,300,,,,,,diag,RF messages sent this hour
+,messages_sent_last_hour,42101,u16,r,600,,,,,,diag,RF messages sent last hour
+,rf_load_current_hour,42102,f32le,r,300,,,,,%,diag,RF duty-cycle load this hour
+,rf_load_last_hour,42104,f32le,r,600,,,,,%,diag,RF duty-cycle load last hour
+,binding_status,43900,u16,r,600,0=none;1=outgoing_started;2=outgoing_done;3=incoming_active;4=incoming_done;5=learning_done,,,,,diag,
+,node_count,43901,u16,r,600,,,,,,diag,Number of bound RF nodes (node addresses follow at 43902..43933)
+# 41001-41008 look like IPv4 settings (u32le: address, netmask, gateway, dns; 192.168.0.x seen, probably
+# defaults), 41012-41014 and 41091-41093 the WiFi MAC, 41094-41098 the tail of the cloud GUID. Unconfirmed.
+# The cloud URL contains the bridge's cloud GUID: read on demand via the command port only; never published (hass secret).
+,cloud_url,41034,str38,r,-,,,,,,secret,Vendor cloud websocket URL (contains device GUID)

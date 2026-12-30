@@ -1,0 +1,37 @@
+# ClimaRad Ventura V1, Airios node VMD-07RPS13.
+# Ported from pyairios (https://github.com/scabrero/pyairios, Apache-2.0). Not tested by kermid.
+# pyairios "U8" registers are single registers holding 0..255.
+#@ circuit=vmd status=untested source=pyairios-1.1.0
+# circuit,name,address,type,access,poll,values,factor,min,max,uom,hass,comment
+,temp_outlet,41000,temp,r,30,,,,,,,Exhaust air after the heat exchanger
+,humidity_outdoor,41002,rh,r,60,,,,,,,
+,temp_inlet,41003,temp,r,30,,,,,,,Outdoor air
+,temp_exhaust,41005,temp,r,30,,,,,,,Indoor air
+,humidity_indoor,41007,rh,r,60,,,,,,,
+,co2,41008,co2,r,60,,,,,,,
+,product_variant,41010,u16,r,0,,,,,,diag,
+,bypass_position,41015,pct,r,30,,,,,,,(>120 = error)
+,filter_dirty,41017,yesno,r,300,,,,,,,
+,fan_exhaust,41019,pct,r,10,,,,,,,
+,fan_supply,41020,pct,r,10,,,,,,,
+,postheater,41023,pct,r,30,0xEF=-,,,,,,
+,flow_inlet,41024,flow,r,30,,,,,,,
+,flow_outlet,41026,flow,r,30,,,,,,,
+,filter_remaining_days,41028,days,r,3600,,,,,,,
+,filter_duration,41029,days,r,3600,,,,,,diag,
+,filter_remaining_percent,41030,pct,r,3600,,,,,,,
+,error_code,41032,u16,r,60,0=no_error;1=non_specific_fault;2=emergency_stop;3=fan_1_error;4=x22_sensor_error;5=x23_sensor_error;6=x21_sensor_error;7=x20_sensor_error;8=fan_2_error;254=binding_mode_active;255=identification_active,,,,,,
+,ventilation_mode,41100,u16,r,10,0=off;1=pause;2=on;3=override_1;4=override_2;5=override_3;6=override_4;7=override_5;8=service;9=retype,,,,,,
+,ventilation_sub_mode,41101,u16,r,10,,,,,,diag,
+,temp_ventilation_mode,41103,u16,r,10,,,,,,diag,
+,temp_ventilation_sub_mode,41104,u16,r,10,,,,,,diag,
+,requested_ventilation_mode,41120,u16,rw,60,0=off;1=pause;2=on;3=override_1;4=override_2;5=override_3;6=override_4;7=override_5;8=service,,,,,,
+,requested_ventilation_sub_mode,41121,u16,rw,60,,,0,255,,diag,
+,requested_temp_ventilation_mode,41123,u16,rw,60,,,0,255,,diag,
+,requested_temp_ventilation_sub_mode,41124,u16,rw,60,,,0,255,,diag,201..205 = manual steps
+,filter_reset,41151,u16,w,,0=reset,,,,,,
+,basic_ventilation_enable,42000,onoff,rw,600,,,,,,,
+,basic_ventilation_level,42001,u16,rw,600,,,0,255,,,
+,temp_override_duration,42009,minutes,rw,600,,,0,1440,,,
+,co2_setpoint,42011,u16,rw,600,,,400,2000,ppm,,
+,system_ventilation_config,42021,u16,r,0,,,,,,diag,

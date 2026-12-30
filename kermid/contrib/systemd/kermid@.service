@@ -1,0 +1,38 @@
+[Unit]
+Description=kermid (%i) - Modbus/MQTT daemon for Airios RF bridge ventilation units (Kermi/Vasco, ...)
+Documentation=https://github.com/kacpergolasz/kermid/kermid
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# One instance per gateway: /etc/default/kermid-<name> with its own KERMID_DEVICE, KERMID_PORT, KERMID_MQTTTOPIC, ...
+Environment=KERMID_OPTS=
+EnvironmentFile=/etc/default/kermid-%i
+ExecStart=/usr/bin/kermid run $KERMID_OPTS
+Restart=always
+RestartSec=5
+
+# Hardening: an unprivileged dynamic user that may only open serial ports.
+DynamicUser=yes
+SupplementaryGroups=dialout
+ConfigurationDirectory=kermid
+DevicePolicy=closed
+DeviceAllow=char-ttyACM rw
+DeviceAllow=char-ttyUSB rw
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+NoNewPrivileges=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=yes
+RestrictRealtime=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+
+[Install]
+WantedBy=multi-user.target

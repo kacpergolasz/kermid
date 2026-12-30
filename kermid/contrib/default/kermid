@@ -1,0 +1,41 @@
+# /etc/default/kermid - settings for kermid.service
+# Every command line option can be set as KERMID_<OPTION> (upper case, dashes
+# become underscores). Run `kermid run -h` for the full list.
+
+# --- bus ---------------------------------------------------------------------
+# USB (Airios BRDG-02EM23 shows up as "Honeywell Modbus", 10ac:010a):
+KERMID_DEVICE=/dev/serial/by-id/usb-Honeywell_Modbus_*-if00
+# or, with the contrib/udev rule installed:   KERMID_DEVICE=/dev/airios0
+# or Modbus TCP over WiFi (blocks the vendor app while connected):
+#KERMID_DEVICE=tcp:192.168.0.50:502
+#KERMID_SERIAL=19200,8E1
+
+# --- configuration -------------------------------------------------------------
+KERMID_CONFIGPATH=/etc/kermid
+#KERMID_SCAN=auto
+#KERMID_UNITCONFIG=2=vasco/vmd-17rps01.csv:vent
+
+# --- MQTT ----------------------------------------------------------------------
+KERMID_MQTTHOST=localhost
+#KERMID_MQTTPORT=1883
+#KERMID_MQTTUSER=kermid
+#KERMID_MQTTPASS=secret
+#KERMID_MQTTTOPIC=kermid/%circuit/%name
+#KERMID_MQTTJSON=false
+#KERMID_MQTTHASS=true
+
+# --- writes (off by default) -----------------------------------------------------
+#KERMID_ALLOW_WRITE=true
+#KERMID_WRITE_ALLOW=vmd.low_*,vmd.bypass_temp
+
+# --- interfaces -------------------------------------------------------------------
+#KERMID_PORT=8888
+#KERMID_LOCALHOST=true
+#KERMID_MODBUS_LISTEN=127.0.0.1:5020
+
+# --- logging --------------------------------------------------------------------
+#KERMID_LOGLEVEL=info
+#KERMID_LOGAREAS=all
+
+# Extra raw options, appended to the command line:
+#KERMID_OPTS=
