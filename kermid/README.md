@@ -79,7 +79,8 @@ serial ports only. For two or more bridges, use `kermid@<name>.service` with
 
 ## Quick start (Docker)
 
-See the [setup guide](../README.md#setup) and `contrib/docker/`. The image is built `FROM scratch`.
+See the [setup guide](../README.md#setup) and `contrib/docker/`. Each release publishes
+`ghcr.io/kacpergolasz/kermid` for amd64, arm64, armv7 and armv6. The image is built `FROM scratch`.
 Inside the container, `identify` and `scan` must go through the running daemon:
 
 ```bash

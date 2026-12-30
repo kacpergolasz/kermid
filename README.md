@@ -73,11 +73,11 @@ If you have nothing else installed, leave the rest as it is.
 ### 4. Start
 
 ```bash
-docker compose up -d --build
+docker compose up -d
 docker compose exec kermid /kermid info
 ```
 
-The first start takes several minutes. `info` should list two nodes: the gateway (`BRDG-02EM23`)
+This downloads the published image. `info` should list two nodes: the gateway (`BRDG-02EM23`)
 and the ventilation unit (`VMD-17RPS01`). After the gateway restarts, values can stay empty for
 about 10 minutes, until the unit reports by radio.
 
@@ -114,7 +114,7 @@ Start with `docker compose logs kermid`.
 | No devices in Home Assistant | Check the MQTT integration and the kermid log for MQTT errors |
 | All values empty | Wait 10 minutes. Check that the vendor app can still reach the unit |
 
-To update: `git pull`, then `docker compose up -d --build`.
+To update: `git pull`, then `docker compose pull && docker compose up -d`.
 
 ## More
 
