@@ -1,10 +1,10 @@
 module github.com/kacpergolasz/kermid/kermid
 
-go 1.25.0
+go 1.26.0
 
 require (
 	github.com/eclipse/paho.mqtt.golang v1.5.2
-	golang.org/x/sys v0.45.0
+	golang.org/x/sys v0.51.0
 )
 
 require (
